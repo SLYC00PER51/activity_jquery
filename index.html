@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Common Uses of jQuery</title>
+
+    <!-- Local jQuery file -->
+    <script src="js/jquery-3.6.0.min.js"></script>
+
+    <!-- Fallback to CDN if local file fails -->
+    <script>
+        window.jQuery || document.write('<script src="https://code.jquery.com/jquery-3.6.0.min.js"><\/script>');
+    </script>
+
+    <!-- jQuery Validation Plugin -->
+    <script src="https://cdn.jsdelivr.net/jquery.validation/1.19.5/jquery.validate.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        label {
+            display: block;
+            margin-top: 12px;
+        }
+        input, textarea {
+            width: 300px;
+            padding: 6px;
+        }
+        .error {
+            color: red;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Common Uses of jQuery</h1>
+
+    <p id="summary">
+        jQuery is widely used for DOM manipulation, event handling, animations, and simplifying AJAX requests. 
+        It provides a clean, cross‑browser‑compatible API that reduces the amount of JavaScript code needed 
+        to perform common tasks efficiently.
+    </p>
+
+    <h2>Contact Form</h2>
+
+    <form id="contactForm">
+        <label for="name">Name (required)</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email (required)</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="message">Message (required)</label>
+        <textarea id="message" name="message" required></textarea>
+
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+
+    <script>
+        // Change text color of summary paragraph
+        $("#summary").css("color", "blue");
+
+        // jQuery Validation
+        $("#contactForm").validate({
+            rules: {
+                name: "required",
+                email: {
+                    required: true,
+                    email: true
+                },
+                message: "required"
+            },
+            messages: {
+                name: "Please enter your name",
+                email: "Please enter a valid email address",
+                message: "Please enter a message"
+            }
+        });
+    </script>
+
+</body>
+</html>
